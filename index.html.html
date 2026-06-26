@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Feijão com Arroz Resolve — Luciana Giglio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ── Reset & base ─────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --verde:       #2D6A4F;
+  --verde-hover: #245a41;
+  --verde-menta: #D8F3DC;
+  --verde-claro: #B7E4C7;
+  --bege:        #FAF7F2;
+  --bege-escuro: #F0EBE1;
+  --cinza:       #2C2C2C;
+  --cinza-medio: #555555;
+  --cinza-claro: #999999;
+  --branco:      #FFFFFF;
+  --amarelo:     #F4C430;
+  --max:         680px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bege);
+  color:var(--cinza);
+  line-height:1.65;
+  font-size:16px;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* ── Tipografia ───────────────────────────────────────── */
+.display{
+  font-family:'Playfair Display',serif;
+  font-weight:900;
+  line-height:1.15;
+}
+.display-italic{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-weight:700;
+  line-height:1.2;
+}
+
+/* ── Layout helpers ───────────────────────────────────── */
+.container{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:0 20px;
+}
+.section{padding:60px 0}
+.section-sm{padding:40px 0}
+
+/* ── Utilitários ──────────────────────────────────────── */
+.text-center{text-align:center}
+.text-verde{color:var(--verde)}
+.bg-verde{background:var(--verde)}
+.bg-menta{background:var(--verde-menta)}
+.bg-bege-escuro{background:var(--bege-escuro)}
+.bg-branco{background:var(--branco)}
+
+/* ════════════════════════════════════════════════════════
+   TOPO — Faixa de urgência
+════════════════════════════════════════════════════════ */
+.topo-urgencia{
+  background:var(--verde);
+  color:var(--branco);
+  text-align:center;
+  padding:10px 20px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.04em;
+}
+.topo-urgencia span{
+  background:var(--amarelo);
+  color:var(--cinza);
+  border-radius:4px;
+  padding:2px 8px;
+  margin-left:6px;
+  font-size:12px;
+}
+
+/* ════════════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════════════ */
+.hero{
+  background:var(--verde);
+  padding:64px 0 56px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-60px; right:-60px;
+  width:280px; height:280px;
+  border-radius:50%;
+  background:rgba(255,255,255,.05);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  bottom:-80px; left:-40px;
+  width:200px; height:200px;
+  border-radius:50%;
+  background:rgba(255,255,255,.04);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-block;
+  background:var(--verde-menta);
+  color:var(--verde);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  border-radius:20px;
+  padding:5px 16px;
+  margin-bottom:24px;
+}
+.hero h1{
+  font-size:clamp(36px,6vw,56px);
+  color:var(--branco);
+  margin-bottom:8px;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--verde-claro);
+}
+.hero-sub{
+  font-size:clamp(17px,2.5vw,20px);
+  color:rgba(255,255,255,.8);
+  margin-bottom:32px;
+  font-weight:400;
+}
+.hero-promessa{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;
+  padding:18px 22px;
+  color:var(--branco);
+  font-size:15px;
+  line-height:1.6;
+  margin-bottom:36px;
+}
+.hero-promessa strong{color:var(--verde-claro)}
+
+/* ── CTA Principal ──────────────────────────────────────  */
+.cta-block{text-align:center}
+.preco-de{
+  font-size:13px;
+  color:rgba(255,255,255,.6);
+  text-decoration:line-through;
+  margin-bottom:2px;
+}
+.preco-por{
+  font-size:13px;
+  color:rgba(255,255,255,.75);
+  margin-bottom:6px;
+}
+.preco-valor{
+  font-family:'Playfair Display',serif;
+  font-size:52px;
+  font-weight:900;
+  color:var(--branco);
+  line-height:1;
+  margin-bottom:4px;
+}
+.preco-valor sup{font-size:22px;vertical-align:top;margin-top:10px;display:inline-block}
+.preco-parcelas{
+  font-size:12px;
+  color:rgba(255,255,255,.6);
+  margin-bottom:20px;
+}
+.btn-cta{
+  display:inline-block;
+  background:var(--amarelo);
+  color:var(--cinza);
+  font-weight:700;
+  font-size:17px;
+  padding:18px 42px;
+  border-radius:50px;
+  cursor:pointer;
+  border:none;
+  transition:transform .15s, box-shadow .15s;
+  box-shadow:0 4px 20px rgba(0,0,0,.25);
+  width:100%;
+  max-width:380px;
+  text-align:center;
+}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.btn-cta:active{transform:translateY(0)}
+.garantia-mini{
+  font-size:12px;
+  color:rgba(255,255,255,.55);
+  margin-top:12px;
+}
+.garantia-mini span{color:var(--verde-claro)}
+
+/* ════════════════════════════════════════════════════════
+   FAIXA DE PROVA SOCIAL (assinatura do design)
+════════════════════════════════════════════════════════ */
+.prova-social-faixa{
+  background:var(--bege-escuro);
+  border-top:2px solid var(--verde-claro);
+  border-bottom:2px solid var(--verde-claro);
+  padding:20px 0;
+  overflow:hidden;
+}
+.prova-ticker{
+  display:flex;
+  gap:40px;
+  animation:ticker 28s linear infinite;
+  white-space:nowrap;
+  width:max-content;
+}
+.prova-ticker-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  color:var(--cinza-medio);
+}
+.prova-ticker-item .avatar{
+  width:34px; height:34px;
+  border-radius:50%;
+  background:var(--verde-menta);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
+}
+.prova-ticker-item strong{color:var(--verde)}
+@keyframes ticker{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+/* ════════════════════════════════════════════════════════
+   SEÇÃO: A DOR
+════════════════════════════════════════════════════════ */
+.dor-lista{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  margin-top:28px;
+}
+.dor-lista li{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  background:var(--branco);
+  border-radius:12px;
+  padding:16px 18px;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+  font-size:15px;
+  color:var(--cinza-medio);
+}
+.dor-lista li .icone{
+  font-size:22px;
+  flex-shrink:0;
+  margin-top:1px;
+}
+.dor-lista li strong{display:block;color:var(--cinza);margin-bottom:2px;font-size:15px}
+.dor-resposta{
+  margin-top:32px;
+  background:var(--verde);
+  color:var(--branco);
+  border-radius:14px;
+  padding:24px 26px;
+  font-size:16px;
+  line-height:1.65;
+}
+.dor-resposta strong{color:var(--verde-claro)}
+
+/* ════════════════════════════════════════════════════════
+   SEÇÃO: SOBRE A AUTORA
+════════════════════════════════════════════════════════ */
+.autora-card{
+  background:var(--branco);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,.07);
+}
+.autora-foto-placeholder{
+  background:var(--verde-menta);
+  height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:72px;
+  color:var(--verde);
+}
+.autora-texto{padding:28px 26px}
+.autora-texto h3{
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:700;
+  color:var(--verde);
+  margin-bottom:4px;
+}
+.autora-texto .cargo{
+  font-size:13px;
+  color:var(--cinza-claro);
+  margin-bottom:16px;
+}
+.autora-texto p{
+  font-size:15px;
+  color:var(--cinza-medio);
+  line-height:1.7;
+  margin-bottom:12px;
+}
+.autora-creds{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:16px;
+}
+.cred-tag{
+  background:var(--verde-menta);
+  color:var(--verde);
+  font-size:12px;
+  font-weight:600;
+  border-radius:20px;
+  padding:4px 12px;
+}
+
+/* ════════════════════════════════════════════════════════
+   SEÇÃO: O QUE ESTÁ DENTRO
+════════════════════════════════════════════════════════ */
+.conteudo-header{
+  text-align:center;
+  margin-bottom:36px;
+}
+.capitulos{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.capitulo-item{
+  background:var(--branco);
+  border-radius:12px;
+  padding:18px 20px;
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+  transition:transform .15s;
+}
+.capitulo-item:hover{transform:translateX(4px)}
+.cap-num{
+  background:var(--verde);
+  color:var(--branco);
+  width:36px; height:36px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;
+  font-weight:700;
+  flex-shrink:0;
+}
+.cap-texto h4{
+  font-size:15px;
+  font-weight:700;
+  color:var(--cinza);
+  margin-bottom:3px;
+}
+.cap-texto p{font-size:13px;color:var(--cinza-claro);line-height:1.5}
+
+/* ════════════════════════════════════════════════════════
+   SEÇÃO: BÔNUS
+════════════════════════════════════════════════════════ */
+.bonus-grid{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  margin-top:32px;
+}
+.bonus-card{
+  background:var(--branco);
+  border:2px solid var(--verde-claro);
+  border-radius:14px;
+  padding:22px 22px;
+  position:relative;
+  overflow:hidden;
+}
+.bonus-card::before{
+  content:'BÔNUS';
+  position:absolute;
+  top:14px; right:16px;
+  background:var(--verde);
+  color:var(--branco);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  border-radius:20px;
+  padding:3px 10px;
+}
+.bonus-card h4{
+  font-size:16px;
+  font-weight:700;
+  color:var(--verde);
+  margin-bottom:6px;
+  padding-right:60px;
+}
+.bonus-card p{font-size:14px;color:var(--cinza-medio);line-height:1.6}
+.bonus-valor{
+  margin-top:12px;
+  font-size:13px;
+  color:var(--cinza-claro);
+}
+.bonus-valor span{
+  font-weight:700;
+  color:var(--verde);
+  text-decoration:line-through;
+}
+.valor-total-box{
+  background:var(--verde);
+  border-radius:14px;
+  padding:22px 24px;
+  margin-top:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.valor-total-box .label{
+  font-size:14px;
+  color:rgba(255,255,255,.75);
+}
+.valor-total-box .valor{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  font-weight:900;
+  color:var(--verde-claro);
+  text-decoration:line-through;
+}
+.valor-total-box .voce-paga{
+  font-size:13px;
+  color:rgba(255,255,255,.65);
+  margin-top:2px;
+}
+.valor-total-box .preco-final{
+  font-family:'Playfair Display',serif;
+  font-size:38px;
+  font-weight:900;
+  color:var(--amarelo);
+}
+
+/* ════════════════════════════════════════════════════════
+   SEÇÃO: PARA QUEM É
+════════════════════════════════════════════════════════ */
+.para-quem-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:28px;
+}
+.para-card{
+  background:var(--branco);
+  border-radius:12px;
+  padding:18px 16px;
+  font-size:14px;
+  line-height:1.55;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+.para-card .para-icon{font-size:26px;margin-bottom:8px}
+.para-card.sim{border-top:3px solid var(--verde)}
+.para-card.nao{border-top:3px solid #e0e0e0;color:var(--cinza-claro)}
+.para-label{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.para-card.sim .para-label{color:var(--verde)}
+.para-card.nao .para-label{color:var(--cinza-claro)}
+
+/* ════════════════════════════════════════════════════════
+   SEÇÃO: DEPOIMENTOS
+════════════════════════════════════════════════════════ */
+.depoimentos{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  margin-top:32px;
+}
+.dep-card{
+  background:var(--branco);
+  border-radius:14px;
+  padding:22px 22px;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+  position:relative;
+}
+.dep-card::before{
+  content:'\201C';
+  font-family:'Playfair Display',serif;
+  font-size:72px;
+  color:var(--verde-menta);
+  position:absolute;
+  top:-8px; left:14px;
+  line-height:1;
+}
+.dep-texto{
+  font-size:15px;
+  color:var(--cinza-medio);
+  line-height:1.7;
+  padding-top:20px;
+  font-style:italic;
+  margin-bottom:16px;
+}
+.dep-autor{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.dep-avatar{
+  width:40px; height:40px;
+  border-radius:50%;
+  background:var(--verde-menta);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  flex-shrink:0;
+}
+.dep-nome{font-size:14px;font-weight:700;color:var(--cinza)}
+.dep-info{font-size:12px;color:var(--cinza-claro)}
+.estrelas{color:var(--amarelo);font-size:14px;margin-bottom:6px}
+
+/* ════════════════════════════════════════════════════════
+   SEÇÃO: GARANTIA
+════════════════════════════════════════════════════════ */
+.garantia-box{
+  background:var(--branco);
+  border-radius:16px;
+  padding:32px 28px;
+  text-align:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.07);
+  position:relative;
+  overflow:hidden;
+}
+.garantia-box::after{
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:4px;
+  background:linear-gradient(90deg, var(--verde), var(--verde-claro));
+}
+.garantia-icone{font-size:56px;margin-bottom:16px}
+.garantia-box h3{
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  color:var(--verde);
+  margin-bottom:12px;
+}
+.garantia-box p{
+  font-size:15px;
+  color:var(--cinza-medio);
+  line-height:1.7;
+  max-width:460px;
+  margin:0 auto;
+}
+
+/* ════════════════════════════════════════════════════════
+   SEÇÃO: CTA FINAL
+════════════════════════════════════════════════════════ */
+.cta-final{
+  background:var(--verde);
+  padding:64px 0;
+  text-align:center;
+}
+.cta-final h2{
+  font-size:clamp(28px,5vw,42px);
+  color:var(--branco);
+  margin-bottom:12px;
+}
+.cta-final p{
+  font-size:16px;
+  color:rgba(255,255,255,.75);
+  margin-bottom:36px;
+  max-width:480px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.resumo-oferta{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:14px;
+  padding:24px 22px;
+  margin-bottom:28px;
+  text-align:left;
+}
+.resumo-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  font-size:14px;
+  color:rgba(255,255,255,.85);
+}
+.resumo-item:last-child{border-bottom:none}
+.resumo-item .check{color:var(--verde-claro);font-size:16px;flex-shrink:0}
+.btn-cta-final{
+  display:inline-block;
+  background:var(--amarelo);
+  color:var(--cinza);
+  font-weight:700;
+  font-size:18px;
+  padding:20px 48px;
+  border-radius:50px;
+  cursor:pointer;
+  border:none;
+  transition:transform .15s, box-shadow .15s;
+  box-shadow:0 4px 24px rgba(0,0,0,.3);
+  width:100%;
+  max-width:400px;
+  text-align:center;
+}
+.btn-cta-final:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.35)}
+.cta-garantia-txt{
+  font-size:12px;
+  color:rgba(255,255,255,.5);
+  margin-top:14px;
+}
+
+/* ════════════════════════════════════════════════════════
+   FAQ
+════════════════════════════════════════════════════════ */
+.faq-lista{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:28px;
+}
+.faq-item{
+  background:var(--branco);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+.faq-pergunta{
+  padding:18px 20px;
+  font-size:15px;
+  font-weight:600;
+  color:var(--cinza);
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  user-select:none;
+  gap:12px;
+}
+.faq-pergunta .seta{
+  font-size:18px;
+  color:var(--verde);
+  transition:transform .25s;
+  flex-shrink:0;
+}
+.faq-resposta{
+  display:none;
+  padding:0 20px 18px;
+  font-size:14px;
+  color:var(--cinza-medio);
+  line-height:1.7;
+  border-top:1px solid var(--verde-menta);
+  padding-top:14px;
+}
+.faq-item.aberto .faq-resposta{display:block}
+.faq-item.aberto .seta{transform:rotate(180deg)}
+
+/* ════════════════════════════════════════════════════════
+   RODAPÉ
+════════════════════════════════════════════════════════ */
+footer{
+  background:var(--cinza);
+  color:rgba(255,255,255,.5);
+  text-align:center;
+  padding:32px 20px;
+  font-size:12px;
+  line-height:1.8;
+}
+footer a{color:rgba(255,255,255,.6);text-decoration:underline}
+
+/* ════════════════════════════════════════════════════════
+   Seção Titulo helper
+════════════════════════════════════════════════════════ */
+.section-titulo{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(26px,4.5vw,36px);
+  color:var(--cinza);
+  margin-bottom:10px;
+  line-height:1.25;
+}
+.section-titulo .verde{color:var(--verde)}
+.section-sub{
+  font-size:16px;
+  color:var(--cinza-medio);
+  line-height:1.65;
+}
+.eyebrow{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--verde);
+  margin-bottom:10px;
+}
+hr.div-verde{
+  border:none;
+  border-top:2px solid var(--verde-menta);
+  margin:0;
+}
+
+/* ── Scroll reveal ────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .5s ease, transform .5s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── Sticky CTA mobile ───────────────────────────────── */
+.sticky-cta{
+  position:fixed;
+  bottom:0; left:0; right:0;
+  background:var(--verde);
+  padding:12px 20px;
+  display:none;
+  z-index:99;
+  box-shadow:0 -4px 20px rgba(0,0,0,.15);
+}
+.sticky-cta a{
+  display:block;
+  background:var(--amarelo);
+  color:var(--cinza);
+  font-weight:700;
+  font-size:15px;
+  text-align:center;
+  padding:14px;
+  border-radius:40px;
+  transition:opacity .15s;
+}
+.sticky-cta a:hover{opacity:.9}
+@media(max-width:600px){.sticky-cta{display:block}}
+</style>
+</head>
+<body>
+
+<!-- ── Faixa urgência ──────────────────────────────────── -->
+<div class="topo-urgencia">
+  Oferta de lançamento disponível por tempo limitado <span>🔥 Garante agora</span>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Para mães de verdade</div>
+    <h1 class="display">
+      Feijão com Arroz<br/><em>Resolve</em>
+    </h1>
+    <p class="hero-sub">Nutrição sem modismo para mães que têm família pra alimentar, pouco tempo e zero paciência pra frescura.</p>
+    <div class="hero-promessa">
+      O guia prático para colocar <strong>comida de verdade</strong> na mesa — sem cardápio complicado, sem ingrediente caro e sem culpa quando a semana desanda.
+    </div>
+    <div class="cta-block">
+      <div class="preco-de">De R$ 108,00</div>
+      <div class="preco-por">Hoje por apenas</div>
+      <div class="preco-valor"><sup>R$</sup>27</div>
+      <div class="preco-parcelas">pagamento único · acesso imediato · + 3 bônus exclusivos</div>
+      <a href="#cta-final" class="btn-cta">Quero meu guia agora →</a>
+      <div class="garantia-mini">🔒 Garantia de <span>7 dias</span> — se não gostar, devolvo 100%</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     FAIXA PROVA SOCIAL
+══════════════════════════════════════════════════════ -->
+<div class="prova-social-faixa">
+  <div class="prova-ticker">
+    <div class="prova-ticker-item"><div class="avatar">👩</div><span><strong>Ana Paula, SP</strong> — "Finalmente algo que cabe na minha rotina!"</span></div>
+    <div class="prova-ticker-item"><div class="avatar">👩‍🍳</div><span><strong>Camila, RJ</strong> — "Minha filha de 4 anos começou a comer legumes!"</span></div>
+    <div class="prova-ticker-item"><div class="avatar">🌿</div><span><strong>Fernanda, MG</strong> — "Parei de improvisar na hora do jantar."</span></div>
+    <div class="prova-ticker-item"><div class="avatar">👩</div><span><strong>Juliana, RS</strong> — "A lista de compras mudou minha semana inteira."</span></div>
+    <div class="prova-ticker-item"><div class="avatar">🥦</div><span><strong>Patrícia, BA</strong> — "Aprendi que saudável não precisa ser caro."</span></div>
+    <div class="prova-ticker-item"><div class="avatar">👩‍🍳</div><span><strong>Renata, PR</strong> — "Meu adolescente parou de comer só porcaria."</span></div>
+    <!-- duplicata para o loop contínuo -->
+    <div class="prova-ticker-item"><div class="avatar">👩</div><span><strong>Ana Paula, SP</strong> — "Finalmente algo que cabe na minha rotina!"</span></div>
+    <div class="prova-ticker-item"><div class="avatar">👩‍🍳</div><span><strong>Camila, RJ</strong> — "Minha filha de 4 anos começou a comer legumes!"</span></div>
+    <div class="prova-ticker-item"><div class="avatar">🌿</div><span><strong>Fernanda, MG</strong> — "Parei de improvisar na hora do jantar."</span></div>
+    <div class="prova-ticker-item"><div class="avatar">👩</div><span><strong>Juliana, RS</strong> — "A lista de compras mudou minha semana inteira."</span></div>
+    <div class="prova-ticker-item"><div class="avatar">🥦</div><span><strong>Patrícia, BA</strong> — "Aprendi que saudável não precisa ser caro."</span></div>
+    <div class="prova-ticker-item"><div class="avatar">👩‍🍳</div><span><strong>Renata, PR</strong> — "Meu adolescente parou de comer só porcaria."</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     A DOR
+══════════════════════════════════════════════════════ -->
+<section class="section bg-bege-escuro reveal">
+  <div class="container">
+    <span class="eyebrow">Você se identifica?</span>
+    <h2 class="section-titulo">Quantas vezes essa semana você pensou…</h2>
+    <ul class="dor-lista">
+      <li>
+        <span class="icone">😩</span>
+        <div>
+          <strong>"Não sei o que fazer pra janta hoje."</strong>
+          São 18h, a geladeira está cheia mas nada está organizado — e a família está com fome.
+        </div>
+      </li>
+      <li>
+        <span class="icone">😤</span>
+        <div>
+          <strong>"Minha filha não come nada verde."</strong>
+          Você tenta, oferece, insiste — e ela vira o rosto. Todo. Santo. Dia.
+        </div>
+      </li>
+      <li>
+        <span class="icone">🥲</span>
+        <div>
+          <strong>"Quero emagrecer mas não consigo fazer dieta com família."</strong>
+          Fazer cardápio separado para você e diferente para os filhos é inviável e cansativo.
+        </div>
+      </li>
+      <li>
+        <span class="icone">💸</span>
+        <div>
+          <strong>"Alimentação saudável é cara demais."</strong>
+          Chia, spirulina, castanha de caju, superalimento da semana... Seu bolso não aguenta.
+        </div>
+      </li>
+      <li>
+        <span class="icone">📱</span>
+        <div>
+          <strong>"Tem tanta informação que não sei mais o que é certo."</strong>
+          Glúten mata? Ovo engorda? Jejum funciona? A cada semana uma regra nova.
+        </div>
+      </li>
+    </ul>
+    <div class="dor-resposta">
+      <strong>Você não precisa de mais uma dieta.</strong> Precisa de um guia que funciona na sua vida real — com crianças, correria, orçamento real e sem frescura. É exatamente isso que esse guia entrega.
+    </div>
+  </div>
+</section>
+
+<hr class="div-verde"/>
+
+<!-- ══════════════════════════════════════════════════════
+     AUTORA
+══════════════════════════════════════════════════════ -->
+<section class="section bg-branco reveal">
+  <div class="container">
+    <span class="eyebrow">Quem escreve isso</span>
+    <div class="autora-card">
+      <div class="autora-foto-placeholder">👩‍⚕️</div>
+      <div class="autora-texto">
+        <h3>Luciana Giglio</h3>
+        <div class="cargo">Nutricionista · @lucianagiglio_</div>
+        <p>Nutricionista especialista em Fisiologia do Exercício pela UNIFESP, formada desde 2006. Mas antes de falar da profissional: sou companheira do Reinaldo, mãe da Alice (4) e do Lucas (12).</p>
+        <p>Vivo a mesma correria que você. A Alice que recusa legumes. O Lucas que só quer lanche. O jantar às 18h sem saber o que fazer. Esse guia nasceu da minha vida real — não de um consultório asséptico.</p>
+        <p>Já atendi centenas de pacientes com a mesma queixa: <em>"Sei o que devo comer, mas na correria não consigo."</em> Criei esse guia para resolver exatamente isso.</p>
+        <div class="autora-creds">
+          <span class="cred-tag">UNIFESP</span>
+          <span class="cred-tag">Fisiologia do Exercício</span>
+          <span class="cred-tag">+17 anos de consultório</span>
+          <span class="cred-tag">Mãe de 2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     O QUE ESTÁ DENTRO
+══════════════════════════════════════════════════════ -->
+<section class="section reveal">
+  <div class="container">
+    <div class="conteudo-header">
+      <span class="eyebrow">O que você leva</span>
+      <h2 class="section-titulo">Tudo dentro do <span class="verde">Feijão com Arroz Resolve</span></h2>
+      <p class="section-sub">8 capítulos práticos que transformam sua relação com a alimentação da família.</p>
+    </div>
+    <div class="capitulos">
+      <div class="capitulo-item">
+        <div class="cap-num">1</div>
+        <div class="cap-texto">
+          <h4>O que é nutrição sem modismo de verdade</h4>
+          <p>Derruba 5 mitos que te fazem gastar mais e comer pior. O básico que funciona.</p>
+        </div>
+      </div>
+      <div class="capitulo-item">
+        <div class="cap-num">2</div>
+        <div class="cap-texto">
+          <h4>A geladeira da mãe que nutre</h4>
+          <p>O que nunca pode faltar na sua despensa e como fazer o pré-preparo semanal em 1 hora.</p>
+        </div>
+      </div>
+      <div class="capitulo-item">
+        <div class="cap-num">3</div>
+        <div class="cap-texto">
+          <h4>Alimentando a criança pequena sem drama</h4>
+          <p>Por que criança é seletiva, o que fazer (e o que NÃO fazer) e cardápio para crianças de 2 a 6 anos.</p>
+        </div>
+      </div>
+      <div class="capitulo-item">
+        <div class="cap-num">4</div>
+        <div class="cap-texto">
+          <h4>O adolescente e a comida</h4>
+          <p>Estratégias que funcionam com teenager, o lanche escolar que salva e como negociar sem brigar.</p>
+        </div>
+      </div>
+      <div class="capitulo-item">
+        <div class="cap-num">5</div>
+        <div class="cap-texto">
+          <h4>A mãe também come</h4>
+          <p>Como emagrecer sem fazer cardápio separado. Os princípios que funcionam na rotina real.</p>
+        </div>
+      </div>
+      <div class="capitulo-item">
+        <div class="cap-num">6</div>
+        <div class="cap-texto">
+          <h4>Planejamento semanal sem sofrimento</h4>
+          <p>O método dos blocos + cardápio modelo de 7 dias + os congelados que salvam a semana.</p>
+        </div>
+      </div>
+      <div class="capitulo-item">
+        <div class="cap-num">7</div>
+        <div class="cap-texto">
+          <h4>10 receitas rápidas que toda mãe precisa saber</h4>
+          <p>Com ingredientes que você já tem, prontas em até 35 minutos, aprovadas por crianças e adultos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     BÔNUS
+══════════════════════════════════════════════════════ -->
+<section class="section bg-bege-escuro reveal">
+  <div class="container">
+    <span class="eyebrow">Surpresa — vem mais coisa</span>
+    <h2 class="section-titulo">+ 3 bônus exclusivos incluídos</h2>
+    <p class="section-sub">Junto com o guia, você recebe esses 3 materiais práticos no mesmo acesso:</p>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <h4>📋 Lista de Compras Semanal Editável</h4>
+        <p>Tabela completa com todas as categorias de alimentos, colunas de quantidade e marcação. Pronta para imprimir ou usar no celular.</p>
+        <div class="bonus-valor">Valor: <span>R$ 17,00</span> · Grátis pra você</div>
+      </div>
+      <div class="bonus-card">
+        <h4>🗓️ Cardápio de 7 Dias para a Família</h4>
+        <p>Café, lanche, almoço, lanche e jantar para sete dias, com tabela de substituições práticas incluída.</p>
+        <div class="bonus-valor">Valor: <span>R$ 27,00</span> · Grátis pra você</div>
+      </div>
+      <div class="bonus-card">
+        <h4>🍎 5 Lanches Saudáveis para Criança</h4>
+        <p>Receitas simples, rápidas, sem ultraprocessados e aprovadas por crianças de 1 a 12 anos. Com dicas de apresentação para criança comer.</p>
+        <div class="bonus-valor">Valor: <span>R$ 17,00</span> · Grátis pra você</div>
+      </div>
+    </div>
+    <div class="valor-total-box">
+      <div>
+        <div class="label">Valor total da oferta</div>
+        <div class="valor">R$ 108,00</div>
+        <div class="voce-paga">Você paga hoje</div>
+        <div class="preco-final">R$ 27</div>
+      </div>
+      <a href="#cta-final" class="btn-cta" style="max-width:200px;font-size:15px;padding:14px 24px;">Quero tudo isso →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     PARA QUEM É
+══════════════════════════════════════════════════════ -->
+<section class="section bg-branco reveal">
+  <div class="container">
+    <span class="eyebrow">É pra você?</span>
+    <h2 class="section-titulo">Esse guia <span class="verde">foi feito para você</span> se…</h2>
+    <div class="para-quem-grid">
+      <div class="para-card sim">
+        <div class="para-label">✅ Sim, é pra você</div>
+        <div class="para-icon">👩‍👧</div>
+        Você é mãe com pelo menos um filho em casa
+      </div>
+      <div class="para-card sim">
+        <div class="para-label">✅ Sim, é pra você</div>
+        <div class="para-icon">⏱️</div>
+        Você tem pouco tempo pra cozinhar
+      </div>
+      <div class="para-card sim">
+        <div class="para-label">✅ Sim, é pra você</div>
+        <div class="para-icon">💰</div>
+        Você quer comer bem sem gastar muito
+      </div>
+      <div class="para-card sim">
+        <div class="para-label">✅ Sim, é pra você</div>
+        <div class="para-icon">🥦</div>
+        Sua criança recusa legumes
+      </div>
+      <div class="para-card sim">
+        <div class="para-label">✅ Sim, é pra você</div>
+        <div class="para-icon">📉</div>
+        Você quer emagrecer sem fazer cardápio separado
+      </div>
+      <div class="para-card sim">
+        <div class="para-label">✅ Sim, é pra você</div>
+        <div class="para-icon">🤯</div>
+        Você está confusa com tanta informação contraditória
+      </div>
+      <div class="para-card nao">
+        <div class="para-label">❌ Não é pra você</div>
+        <div class="para-icon">🏥</div>
+        Se você precisa de acompanhamento médico especializado
+      </div>
+      <div class="para-card nao">
+        <div class="para-label">❌ Não é pra você</div>
+        <div class="para-icon">✨</div>
+        Se você busca fórmulas mágicas de emagrecimento rápido
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     DEPOIMENTOS
+══════════════════════════════════════════════════════ -->
+<section class="section reveal">
+  <div class="container">
+    <span class="eyebrow">O que dizem as pacientes</span>
+    <h2 class="section-titulo">Mães reais, resultados reais</h2>
+    <div class="depoimentos">
+      <div class="dep-card">
+        <div class="estrelas">★★★★★</div>
+        <div class="dep-texto">"Eu sabia que precisava mudar a alimentação da família, mas não sabia por onde começar. O método da Luciana é diferente — ela não fala de dieta, fala de vida real. Minha filha de 3 anos agora come cenoura refogada e eu quase chorei na primeira vez."</div>
+        <div class="dep-autor">
+          <div class="dep-avatar">👩</div>
+          <div>
+            <div class="dep-nome">Mariana S.</div>
+            <div class="dep-info">Mãe de Beatriz, 3 anos · São Paulo</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div class="estrelas">★★★★★</div>
+        <div class="dep-texto">"O que me convenceu foi que não é sobre fazer dieta separada. Eu como a mesma coisa da família, ajusto a quantidade. Perdi 6kg em 3 meses sem sofrimento, sem passar fome e sem fazer cardápio especial."</div>
+        <div class="dep-autor">
+          <div class="dep-avatar">👩‍🍳</div>
+          <div>
+            <div class="dep-nome">Priscila T.</div>
+            <div class="dep-info">Mãe de 2 filhos · Rio de Janeiro</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div class="estrelas">★★★★★</div>
+        <div class="dep-texto">"O planejamento semanal mudou minha relação com a cozinha. Antes eu improvisava todo dia e sempre acabava pedindo delivery. Agora tenho uma estrutura e o estresse do 'o que faço hoje?' sumiu."</div>
+        <div class="dep-autor">
+          <div class="dep-avatar">🌿</div>
+          <div>
+            <div class="dep-nome">Daniela R.</div>
+            <div class="dep-info">Mãe solo · Belo Horizonte</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     GARANTIA
+══════════════════════════════════════════════════════ -->
+<section class="section bg-bege-escuro reveal">
+  <div class="container">
+    <div class="garantia-box">
+      <div class="garantia-icone">🛡️</div>
+      <h3>Garantia de 7 dias — risco zero</h3>
+      <p>Se por qualquer motivo você não ficar satisfeita com o guia, basta enviar uma mensagem em até 7 dias após a compra e devolvo 100% do seu investimento. Sem perguntas, sem burocracia. O risco é todo meu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     CTA FINAL
+══════════════════════════════════════════════════════ -->
+<section class="cta-final" id="cta-final">
+  <div class="container">
+    <h2 class="display">Chega de improvisar.<br/><em>Comece agora.</em></h2>
+    <p>Uma compra. Acesso imediato. Você e sua família merecem comida de verdade — sem estresse, sem culpa, sem frescura.</p>
+    <div class="resumo-oferta">
+      <div class="resumo-item"><span class="check">✓</span> E-book Feijão com Arroz Resolve (8 capítulos)</div>
+      <div class="resumo-item"><span class="check">✓</span> Bônus 1: Lista de compras semanal editável</div>
+      <div class="resumo-item"><span class="check">✓</span> Bônus 2: Cardápio de 7 dias para a família</div>
+      <div class="resumo-item"><span class="check">✓</span> Bônus 3: 5 lanches saudáveis para criança</div>
+      <div class="resumo-item"><span class="check">✓</span> Acesso imediato após a compra</div>
+      <div class="resumo-item"><span class="check">✓</span> Garantia de 7 dias sem questionamentos</div>
+    </div>
+    <div style="margin-bottom:6px;color:rgba(255,255,255,.6);font-size:13px;text-decoration:line-through">De R$ 108,00</div>
+    <div style="color:rgba(255,255,255,.8);font-size:14px;margin-bottom:6px">Hoje por apenas</div>
+    <div style="font-family:'Playfair Display',serif;font-size:64px;font-weight:900;color:var(--amarelo);line-height:1;margin-bottom:20px">R$ 27</div>
+    <a href="https://kiwify.com.br" class="btn-cta-final">Quero acesso agora →</a>
+    <div class="cta-garantia-txt">🔒 Pagamento 100% seguro · Garantia de 7 dias · Acesso imediato</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════════════ -->
+<section class="section bg-branco reveal">
+  <div class="container">
+    <span class="eyebrow">Perguntas frequentes</span>
+    <h2 class="section-titulo">Tirei suas dúvidas aqui</h2>
+    <div class="faq-lista">
+      <div class="faq-item">
+        <div class="faq-pergunta">Como recebo o material após a compra? <span class="seta">▾</span></div>
+        <div class="faq-resposta">Logo após a confirmação do pagamento você recebe um e-mail com o link para acessar e baixar todos os arquivos. O acesso é imediato.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-pergunta">Funciona para mãe solo com orçamento apertado? <span class="seta">▾</span></div>
+        <div class="faq-resposta">Sim! Toda a filosofia do guia é baseada em alimentação acessível. Feijão, arroz, ovo, frango e legumes da época são mais baratos do que qualquer produto especial do mercado de bem-estar.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-pergunta">Meu filho tem restrição alimentar. Esse guia serve? <span class="seta">▾</span></div>
+        <div class="faq-resposta">O guia traz princípios e estrutura geral. Para restrições específicas (alergias, doença celíaca, etc.) é importante consultar um nutricionista para adaptações individuais.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-pergunta">É um plano alimentar personalizado? <span class="seta">▾</span></div>
+        <div class="faq-resposta">Não — é um guia educativo e prático que te ensina a estruturar a alimentação da família com autonomia. Para um plano totalmente individualizado, você pode agendar uma consulta online comigo.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-pergunta">E se eu não gostar? <span class="seta">▾</span></div>
+        <div class="faq-resposta">Você tem 7 dias de garantia total. Se por qualquer motivo não ficar satisfeita, basta me enviar uma mensagem e devolvo 100% do valor. Sem perguntas.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-pergunta">Posso usar no celular? <span class="seta">▾</span></div>
+        <div class="faq-resposta">Sim! O material é em PDF e funciona em qualquer dispositivo — celular, tablet ou computador. Você também pode imprimir se preferir.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Rodapé ──────────────────────────────────────────── -->
+<footer>
+  <strong style="color:rgba(255,255,255,.8)">Luciana Giglio Nutrição</strong><br/>
+  @lucianagiglio_ · WhatsApp (11) 97619-0034 · luciana_nutr@yahoo.com.br<br/><br/>
+  Este material tem caráter educativo e informativo. Não substitui consulta nutricional individualizada.<br/>
+  © 2025 Luciana Giglio. Todos os direitos reservados.
+</footer>
+
+<!-- ── Sticky CTA mobile ──────────────────────────────── -->
+<div class="sticky-cta">
+  <a href="#cta-final">🛒 Quero por R$ 27 agora →</a>
+</div>
+
+<script>
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-pergunta').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('aberto');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('aberto'));
+    if (!isOpen) item.classList.add('aberto');
+  });
+});
+</script>
+</body>
+</html>
